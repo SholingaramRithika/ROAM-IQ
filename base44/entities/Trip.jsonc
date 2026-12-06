@@ -1,0 +1,114 @@
+{
+  "name": "Trip",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Name of the trip"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "booked",
+        "completed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "planning",
+      "description": "Where the trip sits in the planning process"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "First day of travel"
+    },
+    "travelers": {
+      "type": "number",
+      "default": 2,
+      "description": "Number of travellers"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form planning notes"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Photo used as the trip cover"
+    },
+    "stops": {
+      "type": "array",
+      "description": "Ordered destinations in the itinerary",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
